@@ -1,5 +1,8 @@
 {
   "name": "LingoMesa",
   "description": "Tabuleiros 3D interativos e gamificados para aulas particulares de inglês com trilha panorâmica, jogo da memória ilustrado, flashcards e quadro livre.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

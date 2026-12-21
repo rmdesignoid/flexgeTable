@@ -947,10 +947,19 @@ function WorkspaceApp() {
   };
 
   // Avatar & Onboarding Handlers
+  const handleUpdateParticipantMascot = (
+    uid: string,
+    color: string,
+    style: AvatarStyle
+  ) => {
+    if (!uid) return;
+    updateParticipantState(uid, { avatarColor: color, avatarStyle: style });
+  };
+
   const handleUpdateMyAvatar = (color: string, style: AvatarStyle) => {
     const uid = currentUserId || participants[0]?.uid;
     if (!uid) return;
-    updateParticipantState(uid, { avatarColor: color, avatarStyle: style });
+    handleUpdateParticipantMascot(uid, color, style);
   };
 
   const handleStartMatch = (starterUid: string) => {
@@ -1437,7 +1446,7 @@ function WorkspaceApp() {
         currentUserId={currentUserId}
         initialTurnUid={activeTurnUid}
         sprites={mascotSprites}
-        onSelectMyMascot={handleUpdateMyAvatar}
+        onSelectParticipantMascot={handleUpdateParticipantMascot}
         onStartMatch={handleStartMatch}
         onSkip={() => setOnboardingOpen(false)}
       />

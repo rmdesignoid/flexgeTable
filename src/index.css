@@ -646,13 +646,168 @@
   animation: fxBannerPop 2.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* =========================================================
+   3-Step Onboarding Transitions & Mini-Diorama Motion
+   ========================================================= */
+
+@keyframes onbStepIn {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-onb-step {
+  animation: onbStepIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes onbSelectPop {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.08) translateY(-4px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-onb-select-pop {
+  animation: onbSelectPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.onb-dice-scene {
+  width: 46px;
+  height: 46px;
+  perspective: 260px;
+}
+
+.onb-dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes onbDiceToss {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-20px) scale(1.1);
+  }
+  65% {
+    transform: translateY(2px) scale(0.96);
+  }
+  82% {
+    transform: translateY(-6px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.onb-dice-toss {
+  animation: onbDiceToss 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.onb-dice-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: radial-gradient(circle at 32% 28%, #FDE68A 0%, #F59E0B 56%, #B45309 100%);
+  border: 1.5px solid rgba(255, 248, 225, 0.78);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.52),
+    inset 0 -3px 6px rgba(120, 53, 15, 0.42);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.onb-dice-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #FFFDF7;
+  box-shadow: 0 1px 1.5px rgba(120, 53, 15, 0.5);
+}
+
+@keyframes onbMascotHop {
+  0% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  28% {
+    transform: translateY(-30px) scale(0.95, 1.07);
+  }
+  62% {
+    transform: translateY(-34px) scale(0.98, 1.03);
+  }
+  88% {
+    transform: translateY(2px) scale(1.08, 0.9);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.onb-mascot-hop {
+  animation: onbMascotHop 0.38s cubic-bezier(0.32, 0.88, 0.44, 1) both;
+}
+
+@keyframes onbShadowHop {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.32;
+  }
+  48% {
+    transform: scale(0.55);
+    opacity: 0.14;
+  }
+}
+
+.onb-shadow-hop {
+  animation: onbShadowHop 0.38s cubic-bezier(0.32, 0.88, 0.44, 1) both;
+}
+
+@keyframes onbChallengePop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.onb-challenge-pop {
+  animation: onbChallengePop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fg-cloud-glide,
   .lantern-pulse,
   .mascot-idle-bob,
   .mascot-turn-bob,
   .mascot-celebrate-bounce,
-  .mascot-sparkle {
+  .mascot-sparkle,
+  .onb-dice-toss,
+  .onb-mascot-hop,
+  .onb-shadow-hop,
+  .onb-challenge-pop,
+  .animate-onb-step,
+  .animate-onb-select-pop {
     animation: none !important;
   }
 }
