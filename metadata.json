@@ -1,6 +1,5 @@
 {
-  "name": "LingoMesa",
-  "description": "Workspace multi-board 3D isométrico em tempo real para aulas particulares e em pequenos grupos de inglês, com trilha animada, dado 3D, cenários de roleplay, cartas e quadro livre.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "React Vite Starter",
+  "description": "A clean React, TypeScript, and Tailwind CSS starter application running on Vite.",
+  "requestFramePermissions": []
 }
