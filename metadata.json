@@ -1,5 +1,5 @@
 {
-  "name": "React Vite Starter",
-  "description": "A clean React, TypeScript, and Tailwind CSS starter application running on Vite.",
+  "name": "LingoMesa",
+  "description": "Tabuleiros 3D interativos e gamificados para aulas particulares de inglês com trilha panorâmica, jogo da memória ilustrado, flashcards e quadro livre.",
   "requestFramePermissions": []
 }

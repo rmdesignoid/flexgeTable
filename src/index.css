@@ -1,1 +1,658 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: #2B2118;
+    background-color: #FDF8EE;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* =========================================================
+   Golden Hour Glassmorphism & Tactile 3D Toy Buttons
+   ========================================================= */
+
+.hud-glass {
+  background: rgba(255, 251, 242, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(180, 148, 108, 0.28);
+  box-shadow:
+    0 12px 28px -8px rgba(43, 33, 24, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.frosted-popover {
+  background: rgba(255, 251, 242, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(180, 148, 108, 0.34);
+  box-shadow:
+    0 24px 48px -14px rgba(43, 33, 24, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.tactile-roll-btn {
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 52%, #D97706 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #B45309;
+  box-shadow:
+    0 4px 0 #B45309,
+    0 10px 20px -4px rgba(180, 83, 9, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+}
+.tactile-roll-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 #B45309,
+    0 14px 24px -4px rgba(180, 83, 9, 0.48),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+}
+.tactile-roll-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #B45309,
+    0 4px 10px -2px rgba(180, 83, 9, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.toy-btn-cream {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F0DF 100%);
+  color: #2B2118;
+  border: 1.5px solid #DECBB0;
+  box-shadow:
+    0 3px 0 #D0B896,
+    0 6px 14px -4px rgba(43, 33, 24, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.14s ease;
+}
+.toy-btn-cream:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF4E3 100%);
+  transform: translateY(-1px);
+}
+.toy-btn-cream:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #D0B896,
+    0 2px 6px -2px rgba(43, 33, 24, 0.12);
+}
+
+.toy-btn-amber {
+  background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%);
+  color: #451A03;
+  border: 1.5px solid #D97706;
+  box-shadow:
+    0 3px 0 #B45309,
+    0 8px 16px -4px rgba(180, 83, 9, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+}
+.toy-btn-amber:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+.toy-btn-amber:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #B45309,
+    0 3px 8px -2px rgba(180, 83, 9, 0.28);
+}
+
+.toy-btn-green {
+  background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #047857;
+  box-shadow:
+    0 3px 0 #065F46,
+    0 8px 16px -4px rgba(5, 150, 105, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+}
+.toy-btn-green:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+.toy-btn-green:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #065F46,
+    0 3px 8px -2px rgba(5, 150, 105, 0.28);
+}
+
+/* =========================================================
+   Whiteboard Grid & Subtle Scrollbars
+   ========================================================= */
+
+.whiteboard-grid {
+  background-color: #FFFBF4;
+  background-image:
+    radial-gradient(circle, rgba(160, 130, 96, 0.22) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(140, 114, 86, 0.28);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 114, 86, 0.45);
+}
+
+/* =========================================================
+   3D Card Flip & Memory Diorama Animations
+   ========================================================= */
+
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.memory-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.34, 1.4, 0.64, 1);
+  will-change: transform;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes memoryDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.88) rotate(-2deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-memory-deal {
+  animation: memoryDealIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes memoryMatchPop {
+  0% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.09) translateY(-6px);
+  }
+  65% {
+    transform: scale(0.97) translateY(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-memory-match {
+  animation: memoryMatchPop 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes memoryShakeError {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  18% {
+    transform: translateX(-7px) rotate(-2.2deg);
+  }
+  36% {
+    transform: translateX(7px) rotate(2.2deg);
+  }
+  54% {
+    transform: translateX(-5px) rotate(-1.4deg);
+  }
+  72% {
+    transform: translateX(5px) rotate(1.4deg);
+  }
+  88% {
+    transform: translateX(-2px) rotate(-0.5deg);
+  }
+}
+
+.animate-memory-shake {
+  animation: memoryShakeError 0.46s ease-in-out both;
+}
+
+@keyframes memoryGoldRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.94);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.72);
+  }
+  70% {
+    opacity: 0.75;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 14px rgba(245, 158, 11, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    box-shadow: 0 0 0 18px rgba(245, 158, 11, 0);
+  }
+}
+
+.animate-memory-gold-ring {
+  animation: memoryGoldRing 0.85s ease-out both;
+}
+
+@keyframes pointsRiseFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -32px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px) scale(0.92);
+  }
+}
+
+.animate-points-rise {
+  animation: pointsRiseFloat 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================
+   UI Popovers, Stage Clouds, Lanterns, Props & Mascots
+   ========================================================= */
+
+@keyframes dockPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dock-pop {
+  animation: dockPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popoverIn {
+  0% {
+    opacity: 0;
+    transform: translateX(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-popover-in {
+  animation: popoverIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes propPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(16px);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-prop-pop {
+  animation: propPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fgCloudGlide {
+  0% {
+    transform: translateX(-18vw);
+  }
+  100% {
+    transform: translateX(118vw);
+  }
+}
+
+.fg-cloud-glide {
+  animation: fgCloudGlide 54s linear infinite;
+  will-change: transform;
+}
+
+@keyframes lanternPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.lantern-pulse {
+  animation: lanternPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes mascotIdleBob {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.015);
+  }
+}
+
+.mascot-idle-bob {
+  animation: mascotIdleBob 2.8s ease-in-out infinite;
+}
+
+@keyframes mascotTurnBob {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  45% {
+    transform: translateY(-8px) scale(1.03);
+  }
+}
+
+.mascot-turn-bob {
+  animation: mascotTurnBob 1.6s ease-in-out infinite;
+}
+
+@keyframes mascotCelebrateBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-16px) scale(0.96, 1.06);
+  }
+  50% {
+    transform: translateY(0px) scale(1.07, 0.92);
+  }
+  75% {
+    transform: translateY(-10px) scale(0.98, 1.03);
+  }
+}
+
+.mascot-celebrate-bounce {
+  animation: mascotCelebrateBounce 0.65s ease-in-out infinite;
+}
+
+@keyframes mascotSparkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(18deg);
+  }
+}
+
+.mascot-sparkle {
+  animation: mascotSparkle 1.3s ease-in-out infinite;
+}
+
+/* =========================================================
+   Full-Screen Sticker Celebration Spectacles
+   ========================================================= */
+
+@keyframes fxStarFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) rotate(0deg) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(108vh) rotate(260deg) scale(1.1);
+  }
+}
+.fx-star-fall {
+  animation: fxStarFall 1.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes fxRocketFly {
+  0% {
+    opacity: 0;
+    transform: translate(-10vw, 95vh) rotate(42deg) scale(0.75);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(106vw, -18vh) rotate(42deg) scale(1.15);
+  }
+}
+.fx-rocket-fly {
+  animation: fxRocketFly 1.55s cubic-bezier(0.22, 0.82, 0.36, 1) both;
+}
+
+@keyframes fxRocketPuff {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}
+.fx-rocket-puff {
+  animation: fxRocketPuff 0.9s ease-out both;
+}
+
+@keyframes fxSunburstSpin {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) rotate(140deg);
+  }
+}
+.fx-sunburst-spin {
+  animation: fxSunburstSpin 1.9s ease-out both;
+}
+
+@keyframes fxCrownDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-90px) scale(0.55) rotate(-14deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.14) rotate(6deg);
+  }
+  65% {
+    transform: translateY(-4px) scale(0.98) rotate(-3deg);
+  }
+  88% {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.94);
+  }
+}
+.fx-crown-drop {
+  animation: fxCrownDrop 1.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fxFlameRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30px) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -48px) scale(1.12);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate(-50%, -120px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -175px) scale(0.75);
+  }
+}
+.fx-flame-rise {
+  animation: fxFlameRise 1.65s ease-out both;
+}
+
+@keyframes fxHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateX(0px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-45vh) translateX(18px) scale(1.08);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-102vh) translateX(-14px) scale(0.92);
+  }
+}
+.fx-heart-float {
+  animation: fxHeartFloat 1.95s ease-out both;
+}
+
+@keyframes fxBullseyeRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+.fx-bullseye-ring {
+  animation: fxBullseyeRing 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fxBullseyePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-20deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.18) rotate(6deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.fx-bullseye-pop {
+  animation: fxBullseyePop 1.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fxBannerPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -16px) scale(0.88);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1.03);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.96);
+  }
+}
+.fx-banner-pop {
+  animation: fxBannerPop 2.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-cloud-glide,
+  .lantern-pulse,
+  .mascot-idle-bob,
+  .mascot-turn-bob,
+  .mascot-celebrate-bounce,
+  .mascot-sparkle {
+    animation: none !important;
+  }
+}
