@@ -1,0 +1,407 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity and validation primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function roomPath(roomId) {
+      return /databases/$(database)/documents/rooms/$(roomId);
+    }
+
+    function roomData(roomId) {
+      return get(roomPath(roomId)).data;
+    }
+
+    function isRoomOwner(roomId) {
+      return isSignedIn() && exists(roomPath(roomId)) && roomData(roomId).ownerId == request.auth.uid;
+    }
+
+    function isRoomMember(roomId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/rooms/$(roomId)/participants/$(request.auth.uid));
+    }
+
+    function isValidUrlOrEmpty(val) {
+      return val is string && val.size() <= 500 && (val.size() == 0 || val.matches('^https?://.*'));
+    }
+
+    // Entity validation blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoUrl', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() <= 120
+        && (!('photoUrl' in data) || isValidUrlOrEmpty(data.photoUrl))
+        && data.role in ['teacher', 'student']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoom(data) {
+      return data.keys().hasAll([
+          'roomId', 'code', 'title', 'level', 'ownerId', 'ownerName',
+          'activeBoardId', 'syncFollowTeacher', 'studentsLocked',
+          'activeTurnUid', 'turnOrder', 'diceMode', 'diceValue',
+          'diceLabel', 'diceRollCount', 'diceRollerName',
+          'timerDurationSec', 'timerStartedAt', 'timerRemainingSec', 'timerRunning',
+          'activeChallengeId', 'activeChallengeBoardId', 'challengeRevealed',
+          'deckCardIndex', 'deckCardRevealed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'roomId', 'code', 'title', 'description', 'level', 'ownerId', 'ownerName',
+          'activeBoardId', 'syncFollowTeacher', 'studentsLocked',
+          'activeTurnUid', 'turnOrder', 'diceMode', 'diceValue',
+          'diceLabel', 'diceRollCount', 'diceRollerName',
+          'timerDurationSec', 'timerStartedAt', 'timerRemainingSec', 'timerRunning',
+          'activeChallengeId', 'activeChallengeBoardId', 'challengeRevealed',
+          'deckCardIndex', 'deckCardRevealed', 'createdAt', 'updatedAt'
+        ])
+        && data.roomId is string && data.roomId.size() > 0 && data.roomId.size() <= 32
+        && data.code is string && data.code.size() > 0 && data.code.size() <= 16 && data.code.matches('^[A-Z0-9\\-]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && (!('description' in data) || (data.description is string && data.description.size() <= 300))
+        && data.level in ['A1', 'A2', 'B1', 'B2', 'C1']
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 80
+        && data.activeBoardId is string && data.activeBoardId.size() <= 64
+        && data.syncFollowTeacher is bool
+        && data.studentsLocked is bool
+        && data.activeTurnUid is string && data.activeTurnUid.size() <= 128
+        && data.turnOrder is list && data.turnOrder.size() <= 12
+        && (data.turnOrder.size() == 0 || data.turnOrder[0] is string)
+        && data.diceMode in ['numbers', 'colors', 'challenges']
+        && data.diceValue is int && data.diceValue >= 1 && data.diceValue <= 6
+        && data.diceLabel is string && data.diceLabel.size() <= 60
+        && data.diceRollCount is int && data.diceRollCount >= 0
+        && data.diceRollerName is string && data.diceRollerName.size() <= 80
+        && data.timerDurationSec is int && data.timerDurationSec >= 0 && data.timerDurationSec <= 3600
+        && data.timerStartedAt is int && data.timerStartedAt >= 0
+        && data.timerRemainingSec is int && data.timerRemainingSec >= 0 && data.timerRemainingSec <= 3600
+        && data.timerRunning is bool
+        && data.activeChallengeId is string && data.activeChallengeId.size() <= 64
+        && data.activeChallengeBoardId is string && data.activeChallengeBoardId.size() <= 64
+        && data.challengeRevealed is bool
+        && data.deckCardIndex is int && data.deckCardIndex >= 0 && data.deckCardIndex <= 500
+        && data.deckCardRevealed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidParticipant(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'role', 'avatarColor', 'avatarStyle',
+          'score', 'stickerCount', 'lastSticker', 'trailTileIndex',
+          'roleplaySpotIndex', 'joinedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'role', 'avatarColor', 'avatarStyle',
+          'score', 'stickerCount', 'lastSticker', 'trailTileIndex',
+          'roleplaySpotIndex', 'joinedAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.role in ['teacher', 'student']
+        && data.avatarColor is string && data.avatarColor.size() > 0 && data.avatarColor.size() <= 16
+        && data.avatarStyle in ['explorer', 'wizard', 'cat', 'robot', 'astronaut', 'fox']
+        && data.score is int && data.score >= 0 && data.score <= 99999
+        && data.stickerCount is int && data.stickerCount >= 0 && data.stickerCount <= 999
+        && data.lastSticker is string && data.lastSticker.size() <= 32
+        && data.trailTileIndex is int && data.trailTileIndex >= 0 && data.trailTileIndex <= 50
+        && data.roleplaySpotIndex is int && data.roleplaySpotIndex >= 0 && data.roleplaySpotIndex <= 20
+        && data.joinedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBoard(data) {
+      return data.keys().hasAll([
+          'boardId', 'order', 'title', 'subtitle', 'type', 'theme', 'cardsMode',
+          'tiles', 'hotspots', 'cards', 'matchedPairIds', 'flippedCardIds',
+          'activeCardIndex', 'flashcardFlipped', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'boardId', 'order', 'title', 'subtitle', 'type', 'theme', 'cardsMode',
+          'tiles', 'hotspots', 'cards', 'matchedPairIds', 'flippedCardIds',
+          'activeCardIndex', 'flashcardFlipped', 'selectedMapId', 'placedProps',
+          'createdAt', 'updatedAt'
+        ])
+        && data.boardId is string && data.boardId.size() > 0 && data.boardId.size() <= 64
+        && data.order is int && data.order >= 0 && data.order <= 50
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.subtitle is string && data.subtitle.size() <= 160
+        && data.type in ['trail', 'roleplay', 'cards', 'whiteboard']
+        && data.theme is string && data.theme.size() <= 40
+        && data.cardsMode in ['memory', 'flashcards']
+        && data.tiles is list && data.tiles.size() <= 30
+        && (data.tiles.size() == 0 || data.tiles[0] is map)
+        && data.hotspots is list && data.hotspots.size() <= 12
+        && (data.hotspots.size() == 0 || data.hotspots[0] is map)
+        && data.cards is list && data.cards.size() <= 40
+        && (data.cards.size() == 0 || data.cards[0] is map)
+        && data.matchedPairIds is list && data.matchedPairIds.size() <= 24
+        && (data.matchedPairIds.size() == 0 || data.matchedPairIds[0] is string)
+        && data.flippedCardIds is list && data.flippedCardIds.size() <= 2
+        && (data.flippedCardIds.size() == 0 || data.flippedCardIds[0] is string)
+        && data.activeCardIndex is int && data.activeCardIndex >= 0 && data.activeCardIndex <= 40
+        && data.flashcardFlipped is bool
+        && (!('selectedMapId' in data) || (data.selectedMapId is string && data.selectedMapId in ['coastal-village', 'london-street', 'woodland-camp']))
+        && (!('placedProps' in data) || (data.placedProps is list && data.placedProps.size() <= 40 && (data.placedProps.size() == 0 || data.placedProps[0] is map)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBoardItem(data) {
+      return data.keys().hasAll([
+          'itemId', 'kind', 'x', 'y', 'width', 'height', 'content',
+          'pathData', 'color', 'rotation', 'locked', 'authorId', 'authorName',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'itemId', 'kind', 'x', 'y', 'width', 'height', 'content',
+          'pathData', 'color', 'rotation', 'locked', 'authorId', 'authorName',
+          'createdAt', 'updatedAt'
+        ])
+        && data.itemId is string && data.itemId.size() > 0 && data.itemId.size() <= 64
+        && data.kind in ['note', 'sticker', 'text', 'image', 'stroke']
+        && data.x is number && data.x >= -5000 && data.x <= 5000
+        && data.y is number && data.y >= -5000 && data.y <= 5000
+        && data.width is number && data.width >= 0 && data.width <= 2000
+        && data.height is number && data.height >= 0 && data.height <= 2000
+        && data.content is string && data.content.size() <= 1000
+        && data.pathData is string && data.pathData.size() <= 6000
+        && data.color is string && data.color.size() <= 32
+        && data.rotation is number && data.rotation >= -180 && data.rotation <= 180
+        && data.locked is bool
+        && data.authorId is string && data.authorId.size() > 0 && data.authorId.size() <= 128
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // /users/{uid} — strictly private PII
+    match /users/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidId(uid) && isOwner(uid)
+        && isValidUserProfile(incoming())
+        && incoming().uid == uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(uid) && isOwner(uid)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // /rooms/{roomId} — shared classroom workspace
+    match /rooms/{roomId} {
+      allow get: if isSignedIn() && isValidId(roomId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(roomId)
+        && isValidRoom(incoming())
+        && incoming().roomId == roomId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(roomId)
+        && isValidRoom(incoming())
+        && incoming().roomId == existing().roomId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Teacher full room control
+          (
+            existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'level', 'ownerName',
+              'activeBoardId', 'syncFollowTeacher', 'studentsLocked',
+              'activeTurnUid', 'turnOrder', 'diceMode', 'diceValue',
+              'diceLabel', 'diceRollCount', 'diceRollerName',
+              'timerDurationSec', 'timerStartedAt', 'timerRemainingSec', 'timerRunning',
+              'activeChallengeId', 'activeChallengeBoardId', 'challengeRevealed',
+              'deckCardIndex', 'deckCardRevealed', 'updatedAt'
+            ])
+          )
+          ||
+          // Action: Student dice roll or open tile when room is unlocked
+          (
+            isRoomMember(roomId)
+            && existing().studentsLocked == false
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'diceValue', 'diceLabel', 'diceRollCount', 'diceRollerName',
+              'activeChallengeId', 'activeChallengeBoardId', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(roomId) && existing().ownerId == request.auth.uid;
+
+      // /rooms/{roomId}/participants/{participantUid}
+      match /participants/{participantUid} {
+        allow get: if isSignedIn() && isValidId(roomId) && isValidId(participantUid)
+          && (request.auth.uid == participantUid || isRoomOwner(roomId) || isRoomMember(roomId));
+        allow list: if isSignedIn() && (isRoomOwner(roomId) || isRoomMember(roomId));
+        allow create: if isVerifiedUser() && isValidId(roomId) && isValidId(participantUid)
+          && isValidParticipant(incoming())
+          && exists(roomPath(roomId))
+          && incoming().uid == participantUid
+          && participantUid == request.auth.uid
+          && incoming().joinedAt == request.time
+          && incoming().updatedAt == request.time
+          && (
+            (incoming().role == 'teacher' && isRoomOwner(roomId))
+            || (incoming().role == 'student' && incoming().score == 0 && incoming().stickerCount == 0)
+          );
+        allow update: if isVerifiedUser() && isValidId(roomId) && isValidId(participantUid)
+          && isValidParticipant(incoming())
+          && incoming().uid == existing().uid
+          && incoming().role == existing().role
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Teacher moderation (points, stickers, avatar, position)
+            (
+              isRoomOwner(roomId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'displayName', 'avatarColor', 'avatarStyle', 'score', 'stickerCount',
+                'lastSticker', 'trailTileIndex', 'roleplaySpotIndex', 'updatedAt'
+              ])
+            )
+            ||
+            // Action: Participant self avatar/position update when unlocked
+            (
+              participantUid == request.auth.uid
+              && roomData(roomId).studentsLocked == false
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'displayName', 'avatarColor', 'avatarStyle',
+                'trailTileIndex', 'roleplaySpotIndex', 'updatedAt'
+              ])
+            )
+          );
+        allow delete: if isVerifiedUser() && isValidId(roomId) && isValidId(participantUid)
+          && (isRoomOwner(roomId) || participantUid == request.auth.uid);
+      }
+
+      // /rooms/{roomId}/boards/{boardId}
+      match /boards/{boardId} {
+        allow get: if isSignedIn() && isValidId(roomId) && isValidId(boardId)
+          && (isRoomOwner(roomId) || isRoomMember(roomId));
+        allow list: if isSignedIn() && (isRoomOwner(roomId) || isRoomMember(roomId));
+        allow create: if isVerifiedUser() && isValidId(roomId) && isValidId(boardId)
+          && isValidBoard(incoming())
+          && isRoomOwner(roomId)
+          && incoming().boardId == boardId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() && isValidId(roomId) && isValidId(boardId)
+          && isValidBoard(incoming())
+          && incoming().boardId == existing().boardId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Teacher full board edit
+            (
+              isRoomOwner(roomId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'order', 'title', 'subtitle', 'type', 'theme', 'cardsMode',
+                'tiles', 'hotspots', 'cards', 'matchedPairIds', 'flippedCardIds',
+                'activeCardIndex', 'flashcardFlipped', 'selectedMapId', 'placedProps',
+                'updatedAt'
+              ])
+            )
+            ||
+            // Action: Student card/memory interaction when unlocked
+            (
+              isRoomMember(roomId)
+              && roomData(roomId).studentsLocked == false
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'matchedPairIds', 'flippedCardIds', 'activeCardIndex',
+                'flashcardFlipped', 'updatedAt'
+              ])
+            )
+          );
+        allow delete: if isVerifiedUser() && isValidId(roomId) && isValidId(boardId) && isRoomOwner(roomId);
+
+        // /rooms/{roomId}/boards/{boardId}/items/{itemId}
+        match /items/{itemId} {
+          allow get: if isSignedIn() && isValidId(roomId) && isValidId(boardId) && isValidId(itemId)
+            && (isRoomOwner(roomId) || isRoomMember(roomId));
+          allow list: if isSignedIn() && (isRoomOwner(roomId) || isRoomMember(roomId));
+          allow create: if isVerifiedUser() && isValidId(roomId) && isValidId(boardId) && isValidId(itemId)
+            && isValidBoardItem(incoming())
+            && incoming().itemId == itemId
+            && incoming().authorId == request.auth.uid
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && (
+              isRoomOwner(roomId)
+              || (isRoomMember(roomId) && roomData(roomId).studentsLocked == false && incoming().locked == false)
+            );
+          allow update: if isVerifiedUser() && isValidId(roomId) && isValidId(boardId) && isValidId(itemId)
+            && isValidBoardItem(incoming())
+            && incoming().itemId == existing().itemId
+            && incoming().authorId == existing().authorId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && (
+              // Action: Teacher can edit and lock/unlock any item
+              (
+                isRoomOwner(roomId)
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'x', 'y', 'width', 'height', 'content', 'pathData',
+                  'color', 'rotation', 'locked', 'updatedAt'
+                ])
+              )
+              ||
+              // Action: Student can edit unlocked items when room is unlocked
+              (
+                isRoomMember(roomId)
+                && roomData(roomId).studentsLocked == false
+                && existing().locked == false
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'x', 'y', 'width', 'height', 'content', 'pathData',
+                  'color', 'rotation', 'updatedAt'
+                ])
+              )
+            );
+          allow delete: if isVerifiedUser() && isValidId(roomId) && isValidId(boardId) && isValidId(itemId)
+            && (
+              isRoomOwner(roomId)
+              || (isRoomMember(roomId) && roomData(roomId).studentsLocked == false && existing().locked == false && existing().authorId == request.auth.uid)
+            );
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado do usuário autenticado (PII isolada).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Sala/aula multi-board sincronizada em tempo real.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 16, "pattern": "^[A-Z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1"] },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "activeBoardId": { "type": "string", "maxLength": 64 },
+        "syncFollowTeacher": { "type": "boolean" },
+        "studentsLocked": { "type": "boolean" },
+        "activeTurnUid": { "type": "string", "maxLength": 128 },
+        "turnOrder": { "type": "array" },
+        "diceMode": { "type": "string", "enum": ["numbers", "colors", "challenges"] },
+        "diceValue": { "type": "integer" },
+        "diceLabel": { "type": "string", "maxLength": 60 },
+        "diceRollCount": { "type": "integer" },
+        "diceRollerName": { "type": "string", "maxLength": 80 },
+        "timerDurationSec": { "type": "integer" },
+        "timerStartedAt": { "type": "integer" },
+        "timerRemainingSec": { "type": "integer" },
+        "timerRunning": { "type": "boolean" },
+        "activeChallengeId": { "type": "string", "maxLength": 64 },
+        "activeChallengeBoardId": { "type": "string", "maxLength": 64 },
+        "challengeRevealed": { "type": "boolean" },
+        "deckCardIndex": { "type": "integer" },
+        "deckCardRevealed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "code",
+        "title",
+        "level",
+        "ownerId",
+        "ownerName",
+        "activeBoardId",
+        "syncFollowTeacher",
+        "studentsLocked",
+        "activeTurnUid",
+        "turnOrder",
+        "diceMode",
+        "diceValue",
+        "diceLabel",
+        "diceRollCount",
+        "diceRollerName",
+        "timerDurationSec",
+        "timerStartedAt",
+        "timerRemainingSec",
+        "timerRunning",
+        "activeChallengeId",
+        "activeChallengeBoardId",
+        "challengeRevealed",
+        "deckCardIndex",
+        "deckCardRevealed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "Participante conectado em uma sala, com avatar 3D e placar.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "avatarColor": { "type": "string", "maxLength": 16 },
+        "avatarStyle": { "type": "string", "enum": ["explorer", "wizard", "cat", "robot", "astronaut", "fox"] },
+        "score": { "type": "integer" },
+        "stickerCount": { "type": "integer" },
+        "lastSticker": { "type": "string", "maxLength": 32 },
+        "trailTileIndex": { "type": "integer" },
+        "roleplaySpotIndex": { "type": "integer" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "avatarColor",
+        "avatarStyle",
+        "score",
+        "stickerCount",
+        "lastSticker",
+        "trailTileIndex",
+        "roleplaySpotIndex",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "Board": {
+      "title": "Board",
+      "description": "Cena ou tabuleiro pertencente a uma aula multi-board.",
+      "type": "object",
+      "properties": {
+        "boardId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["trail", "roleplay", "cards", "whiteboard"] },
+        "theme": { "type": "string", "maxLength": 40 },
+        "cardsMode": { "type": "string", "enum": ["memory", "flashcards"] },
+        "tiles": { "type": "array" },
+        "hotspots": { "type": "array" },
+        "cards": { "type": "array" },
+        "matchedPairIds": { "type": "array" },
+        "flippedCardIds": { "type": "array" },
+        "activeCardIndex": { "type": "integer" },
+        "flashcardFlipped": { "type": "boolean" },
+        "selectedMapId": {
+          "type": "string",
+          "enum": ["coastal-village", "london-street", "woodland-camp"],
+          "maxLength": 40
+        },
+        "placedProps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "boardId",
+        "order",
+        "title",
+        "subtitle",
+        "type",
+        "theme",
+        "cardsMode",
+        "tiles",
+        "hotspots",
+        "cards",
+        "matchedPairIds",
+        "flippedCardIds",
+        "activeCardIndex",
+        "flashcardFlipped",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BoardItem": {
+      "title": "BoardItem",
+      "description": "Elemento colaborativo (post-it, sticker, texto, imagem ou traço).",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["note", "sticker", "text", "image", "stroke"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "content": { "type": "string", "maxLength": 1000 },
+        "pathData": { "type": "string", "maxLength": 6000 },
+        "color": { "type": "string", "maxLength": 32 },
+        "rotation": { "type": "number" },
+        "locked": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "itemId",
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "content",
+        "pathData",
+        "color",
+        "rotation",
+        "locked",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis privados de usuários autenticados."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Workspace de sala multi-board sincronizada."
+    },
+    "/rooms/{roomId}/participants/{participantUid}": {
+      "schema": { "$ref": "#/entities/Participant" },
+      "description": "Participantes da sala, avatares 3D e placar."
+    },
+    "/rooms/{roomId}/boards/{boardId}": {
+      "schema": { "$ref": "#/entities/Board" },
+      "description": "Tabuleiros/cenas dentro da sala."
+    },
+    "/rooms/{roomId}/boards/{boardId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/BoardItem" },
+      "description": "Elementos colaborativos (post-its, stickers, textos, imagens, traços)."
+    }
+  }
+}

@@ -1,0 +1,623 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #5FA7B3;
+  --color-surface: #FFFBF2;
+  --color-surface-subtle: #F7EFE0;
+  --color-border-hairline: #E5D6BE;
+  --color-ink: #2B2118;
+  --color-ink-muted: #6B5B4B;
+  --color-brand: #D97706;
+  --color-brand-hover: #B45309;
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-sky-accent: #0F766E;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle scrollbar for popovers */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 125, 86, 0.45);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 93, 58, 0.65);
+}
+
+/* Warm Parchment Whiteboard Dot Grid */
+.whiteboard-grid {
+  background-color: #FCF8F0;
+  background-image: radial-gradient(#D8C7AF 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+}
+
+/* Golden Hour Storybook Warm Ivory Floating HUD */
+.hud-glass {
+  background: rgba(255, 250, 240, 0.8);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(255, 252, 245, 0.78);
+  box-shadow:
+    0 12px 32px -8px rgba(43, 30, 16, 0.2),
+    0 2px 6px rgba(43, 30, 16, 0.08);
+}
+
+.frosted-popover {
+  background: rgba(255, 251, 243, 0.91);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 252, 244, 0.85);
+  box-shadow:
+    0 22px 48px -12px rgba(43, 30, 16, 0.26),
+    0 4px 14px rgba(43, 30, 16, 0.1);
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-popover-in {
+  animation: popover-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dock-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dock-pop {
+  animation: dock-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tactile Honey-Amber Roll CTA Squash & Stretch */
+.tactile-roll-btn {
+  background: linear-gradient(180deg, #F6B23A 0%, #E08214 100%);
+  box-shadow:
+    0 4px 0 #A45308,
+    0 10px 22px -6px rgba(180, 83, 9, 0.5),
+    inset 0 1px 0 rgba(255, 248, 224, 0.6);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.tactile-roll-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-2px) scale(1.02, 1.03);
+  box-shadow:
+    0 6px 0 #A45308,
+    0 14px 26px -6px rgba(180, 83, 9, 0.55),
+    inset 0 1px 0 rgba(255, 248, 224, 0.7);
+}
+
+.tactile-roll-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(1.05, 0.93);
+  box-shadow:
+    0 2px 0 #A45308,
+    0 4px 10px -2px rgba(180, 83, 9, 0.38);
+}
+
+/* Subtle active player golden ring highlight */
+@keyframes turn-ring-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.9), 0 10px 22px -6px rgba(180, 83, 9, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.5), 0 12px 26px -4px rgba(180, 83, 9, 0.42);
+  }
+}
+
+.active-turn-pill {
+  animation: turn-ring-glow 2.4s ease-in-out infinite;
+}
+
+/* Carved Stone Tile Hover Lift */
+.storybook-stone-tile:hover {
+  filter: brightness(1.06);
+  z-index: 19 !important;
+}
+
+/* Living Golden Hour Atmosphere Animations (Compositor-Only) */
+@keyframes mascot-idle-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.mascot-idle-bob {
+  animation: mascot-idle-bob 2.8s ease-in-out infinite;
+}
+
+@keyframes mascot-turn-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  45% {
+    transform: translate3d(0, -4.5px, 0) scale(0.98, 1.03);
+  }
+  70% {
+    transform: translate3d(0, 0.5px, 0) scale(1.03, 0.97);
+  }
+}
+
+.mascot-turn-bob {
+  animation: mascot-turn-bob 1.55s ease-in-out infinite;
+  transform-origin: 50% 94%;
+}
+
+@keyframes mascot-celebrate-bounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  25% {
+    transform: translate3d(0, -10px, 0) scale(0.96, 1.06);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.06, 0.94);
+  }
+  75% {
+    transform: translate3d(0, -6px, 0) scale(0.98, 1.04);
+  }
+}
+
+.mascot-celebrate-bounce {
+  animation: mascot-celebrate-bounce 0.72s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: 50% 94%;
+}
+
+@keyframes mascot-sparkle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.5) rotate(-12deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.15) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.6) rotate(24deg);
+  }
+}
+
+.mascot-sparkle {
+  animation: mascot-sparkle 0.9s ease-out infinite;
+}
+
+@keyframes storybook-shimmer {
+  0%, 100% {
+    opacity: 0.14;
+    transform: translate3d(0, 0, 0) scaleX(0.92);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(6px, 0, 0) scaleX(1.08);
+  }
+}
+
+.storybook-shimmer {
+  animation: storybook-shimmer 4.6s ease-in-out infinite;
+}
+
+@keyframes storybook-cloud-drift {
+  0% {
+    transform: translate3d(-24px, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(32px, -4px, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-24px, 0, 0);
+    opacity: 0.55;
+  }
+}
+
+.storybook-cloud-drift {
+  animation: storybook-cloud-drift 28s ease-in-out infinite;
+}
+
+@keyframes storybook-lantern-pulse {
+  0%, 100% {
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+.storybook-lantern-pulse {
+  animation: storybook-lantern-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes storybook-sunbeam {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.storybook-sunbeam {
+  animation: storybook-sunbeam 7s ease-in-out infinite;
+}
+
+/* Playful Kid-Friendly Toy Buttons (Golden Hour Storybook Design System) */
+.toy-btn-amber {
+  background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+  color: #FFFDF7;
+  box-shadow: 0 3px 0 #9A4A07, 0 8px 16px -6px rgba(180, 83, 9, 0.42);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.12s ease;
+}
+.toy-btn-amber:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #9A4A07, 0 10px 18px -6px rgba(180, 83, 9, 0.48);
+}
+.toy-btn-amber:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9A4A07;
+}
+
+.toy-btn-green {
+  background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+  color: #FFFDF7;
+  box-shadow: 0 3px 0 #047857, 0 8px 16px -6px rgba(5, 150, 105, 0.38);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.12s ease;
+}
+.toy-btn-green:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #047857, 0 10px 18px -6px rgba(5, 150, 105, 0.44);
+}
+.toy-btn-green:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #047857;
+}
+
+.toy-btn-cream {
+  background: linear-gradient(180deg, #FFFDF8 0%, #F7EFE0 100%);
+  color: #3D2E20;
+  border: 1.5px solid #E5D4B8;
+  box-shadow: 0 3px 0 #D8C3A0;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.toy-btn-cream:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #D8C3A0;
+}
+.toy-btn-cream:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #D8C3A0;
+}
+
+/* Mission Card Micro-Feedback */
+@keyframes fx-card-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  68% { transform: translateX(-4px); }
+  88% { transform: translateX(3px); }
+}
+
+.fx-card-shake {
+  animation: fx-card-shake 0.36s ease-in-out;
+}
+
+@keyframes fx-card-celebrate {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.fx-card-celebrate {
+  animation: fx-card-celebrate 0.9s ease-out 2;
+}
+
+/* 6 Exclusive Sticker Screen Effects */
+@keyframes fx-star-fall {
+  0% { opacity: 0; transform: translate3d(0, -12vh, 0) scale(0.5) rotate(0deg); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(24px, 102vh, 0) scale(1.2) rotate(320deg); }
+}
+.fx-star-fall {
+  animation: fx-star-fall 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes fx-rocket-fly {
+  0% { opacity: 0; transform: translate3d(-18vw, 88vh, 0) scale(0.75) rotate(42deg); }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(112vw, -18vh, 0) scale(1.22) rotate(42deg); }
+}
+.fx-rocket-fly {
+  animation: fx-rocket-fly 1.75s cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+}
+
+@keyframes fx-rocket-puff {
+  0% { opacity: 0; transform: scale(0.3); }
+  30% { opacity: 0.9; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.8) translateY(14px); }
+}
+.fx-rocket-puff {
+  animation: fx-rocket-puff 0.95s ease-out forwards;
+}
+
+@keyframes fx-crown-drop {
+  0% { opacity: 0; transform: translate3d(0, -90px, 0) scale(0.45) rotate(-14deg); }
+  38% { opacity: 1; transform: translate3d(0, 6px, 0) scale(1.16) rotate(5deg); }
+  58% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.0) rotate(-2deg); }
+  84% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.04) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.92); }
+}
+.fx-crown-drop {
+  animation: fx-crown-drop 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fx-sunburst-spin {
+  0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  25% { opacity: 0.72; transform: scale(1.05) rotate(45deg); }
+  82% { opacity: 0.6; transform: scale(1.1) rotate(135deg); }
+  100% { opacity: 0; transform: scale(0.85) rotate(180deg); }
+}
+.fx-sunburst-spin {
+  animation: fx-sunburst-spin 2.1s ease-out forwards;
+}
+
+@keyframes fx-flame-rise {
+  0% { opacity: 0; transform: translate3d(0, 42px, 0) scale(0.6, 0.7); }
+  25% { opacity: 1; transform: translate3d(0, -28px, 0) scale(1.12, 1.24); }
+  65% { opacity: 0.95; transform: translate3d(0, -68px, 0) scale(1.0, 1.12); }
+  100% { opacity: 0; transform: translate3d(0, -130px, 0) scale(0.75, 0.85); }
+}
+.fx-flame-rise {
+  animation: fx-flame-rise 1.65s ease-out forwards;
+}
+
+@keyframes fx-heart-float {
+  0% { opacity: 0; transform: translate3d(0, 18vh, 0) scale(0.45); }
+  18% { opacity: 1; }
+  50% { transform: translate3d(18px, -36vh, 0) scale(1.12) rotate(10deg); }
+  85% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(-16px, -88vh, 0) scale(0.95) rotate(-12deg); }
+}
+.fx-heart-float {
+  animation: fx-heart-float 2.0s ease-out forwards;
+}
+
+@keyframes fx-bullseye-pop {
+  0% { opacity: 0; transform: scale(0.25) rotate(-25deg); }
+  30% { opacity: 1; transform: scale(1.16) rotate(4deg); }
+  48% { opacity: 1; transform: scale(0.96) rotate(0deg); }
+  82% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(0.82); }
+}
+.fx-bullseye-pop {
+  animation: fx-bullseye-pop 2.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fx-bullseye-ring {
+  0% { opacity: 0.9; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(2.35); }
+}
+.fx-bullseye-ring {
+  animation: fx-bullseye-ring 1.15s ease-out forwards;
+}
+
+@keyframes fx-banner-pop {
+  0% { opacity: 0; transform: translate3d(-50%, 16px, 0) scale(0.86); }
+  16% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1.04); }
+  26% { transform: translate3d(-50%, 0, 0) scale(1); }
+  84% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%, -10px, 0) scale(0.94); }
+}
+.fx-banner-pop {
+  animation: fx-banner-pop 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Clean Panoramic Parallax Cloud Drift (2 subtle translucent clouds at 1.15x) */
+@keyframes fg-cloud-glide {
+  0% {
+    transform: translate3d(-24vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(124vw, 0, 0);
+  }
+}
+
+.fg-cloud-glide {
+  animation: fg-cloud-glide 56s linear infinite;
+}
+
+@keyframes prop-pop-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -82%) scale(0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -98%) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -94%) scale(1);
+  }
+}
+
+.animate-prop-pop {
+  animation: prop-pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D Diorama Memory Cards Animations (Compositor-Only) */
+.memory-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes memory-card-deal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.86) rotate(-2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-memory-deal {
+  animation: memory-card-deal 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes memory-match-pop {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0));
+  }
+  35% {
+    transform: translate3d(0, -8px, 0) scale(1.06);
+    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.85));
+  }
+  65% {
+    transform: translate3d(0, 1px, 0) scale(0.98);
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.55));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 6px 14px rgba(180, 83, 9, 0.25));
+  }
+}
+
+.animate-memory-match {
+  animation: memory-match-pop 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes memory-mismatch-shake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  18% { transform: translate3d(-7px, 0, 0) rotate(-1.6deg); }
+  38% { transform: translate3d(7px, 0, 0) rotate(1.6deg); }
+  58% { transform: translate3d(-5px, 0, 0) rotate(-1deg); }
+  78% { transform: translate3d(4px, 0, 0) rotate(0.8deg); }
+}
+
+.animate-memory-shake {
+  animation: memory-mismatch-shake 0.42s ease-in-out;
+}
+
+@keyframes memory-points-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.72);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(-50%, -10px, 0) scale(1.08);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-50%, -26px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -40px, 0) scale(0.92);
+  }
+}
+
+.animate-points-rise {
+  animation: memory-points-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes memory-gold-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+.animate-memory-gold-ring {
+  animation: memory-gold-ring 0.72s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
